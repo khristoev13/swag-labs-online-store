@@ -8,9 +8,7 @@ test.describe('Catalogue', () => {
     await page.goto(inventoryPage.url, { waitUntil: 'load' });
   });
 
-  // ! Bug: misprint in the product name - "Onesie" instead of "One-size"
-  // TODO: Remove `.fail()` annotation after the bug is fixed
-  test.fail(
+  test(
     'verify that all products are listed with prices, A to Z by default',
     { tag: '@smoke' },
     async ({ inventoryPage }) => {
