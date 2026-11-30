@@ -1,6 +1,7 @@
 // @ts-check
 import eslint from '@eslint/js';
 import { defineConfig } from 'eslint/config';
+import eslintConfigPrettier from 'eslint-config-prettier/flat';
 import playwright from 'eslint-plugin-playwright';
 import tseslint from 'typescript-eslint';
 
@@ -38,4 +39,6 @@ export default defineConfig(
       ],
     },
   },
+  // Must stay last: turns off ESLint rules that conflict with Prettier formatting.
+  eslintConfigPrettier,
 );
