@@ -7,9 +7,7 @@ test.describe('Sorting', () => {
     await page.goto(inventoryPage.url, { waitUntil: 'load' });
   });
 
-  // ! Bug: misprint in the product name - "Onesie" instead of "One-size"
-  // TODO: Remove `.fail()` annotation after the bug is fixed
-  test.fail('verify that products are sorted by name, Z to A', async ({ inventoryPage }) => {
+  test('verify that products are sorted by name, Z to A', async ({ inventoryPage }) => {
     await test.step('sort by name descending and verify the order', async () => {
       await inventoryPage.sortBy('za');
 

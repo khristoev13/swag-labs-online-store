@@ -23,9 +23,15 @@ npx playwright install
 | `npm run report`        | Open the last HTML report         |
 | `npm run lint`          | ESLint, including spec file rules |
 | `npm run typecheck`     | TypeScript check                  |
+| `npm run format`        | Format all files with Prettier    |
+| `npm run format:check`  | Check formatting (runs on CI)     |
 
-Run smoke tests with `npm test -- --grep @smoke`
-Run negative tests with `npm test -- --grep "@negative`
+Run tests by tag:
+
+```bash
+npm test -- --grep @smoke     # smoke tests
+npm test -- --grep @negative  # negative tests
+```
 
 ## Structure
 
