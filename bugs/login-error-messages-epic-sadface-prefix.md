@@ -59,3 +59,5 @@ TODO
 {responsibleDeveloper}
 
 ## Attachment
+
+![Error messages show the text prefix "Epic sadface: " instead of an emoji](https://github.com/khristoev13/swag-labs-online-store/blob/main/epic_sadface_prefix_is_displayed_with_error_messages.png)
