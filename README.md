@@ -24,7 +24,8 @@ npx playwright install
 | `npm run lint`          | ESLint, including spec file rules |
 | `npm run typecheck`     | TypeScript check                  |
 
-Run only the smoke tests with `npm test -- --grep @smoke`, or the negative and boundary tests with `npm test -- --grep "@negative|@boundary"`.
+Run smoke tests with `npm test -- --grep @smoke`
+Run negative tests with `npm test -- --grep "@negative`
 
 ## Structure
 
