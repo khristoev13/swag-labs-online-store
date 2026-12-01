@@ -36,13 +36,16 @@ npm test -- --grep @negative  # negative tests
 ## Structure
 
 ```
-config/              Environment settings
-fixtures/            `test` and `expect` used by every spec
-helpers/             Generic logic (browser state, expected values)
-pages/               Page objects
-  components/        UI shared between pages
-test-data/           Users, customers, products, messages
-tests/               Specs, grouped by feature
+bugs/                          Bug reports, one Markdown file per bug
+  attachments/                 Screenshots linked from the reports
+config/                        Environment settings
+fixtures/                      `test` and `expect` used by every spec
+helpers/                       Generic logic (browser state, expected values)
+pages/                         Page objects
+  components/                  UI shared between pages
+test-data/                     Users, customers, products, messages
+tests/                         Specs, grouped by feature
+  manual-to-automation-tests/  Manual test cases with their automated tests
 playwright.config.ts
 ```
 
@@ -73,3 +76,11 @@ Only the login specs sign in through the UI.
 - Spec files must not contain loops, timeouts, `console.log()` or `page.pause()`. `npm run lint` enforces this.
 
 To add a page: create a class in `pages/`, then register it as a fixture in `fixtures/fixtures.helpers.ts`.
+
+## Bug reports
+
+Bugs found in the store are reported in [`bugs/`](bugs/), one Markdown file per bug.
+
+## Additional bonus task - Manual to automation
+
+Manual test case for the Dynamic Catalog spinner (switching the view from Lazy Load to Spinner) and its automated test: [`tests/manual-to-automation-tests/manual-to-automation.spec.ts`](tests/manual-to-automation-tests/manual-to-automation.spec.ts).
