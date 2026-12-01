@@ -28,7 +28,7 @@ test.describe('Dynamic catalog', () => {
     await page.goto(dynamicCatalogPage.url('lazy-load'), { waitUntil: 'load' });
   });
 
-  test.only('verify that an animated spinner is displayed while the catalog loads after switching from Lazy Load to Spinner', async ({
+  test('verify that an animated spinner is displayed while the catalog loads after switching from Lazy Load to Spinner', async ({
     page,
     header,
     dynamicCatalogPage,
