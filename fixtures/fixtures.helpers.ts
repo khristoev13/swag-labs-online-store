@@ -7,6 +7,7 @@ import { CheckoutInformationPage } from '../pages/checkout-information.page';
 import { CheckoutOverviewPage } from '../pages/checkout-overview.page';
 import { CartListComponent } from '../pages/components/cart-list.component';
 import { HeaderComponent } from '../pages/components/header.component';
+import { DynamicCatalogPage } from '../pages/dynamic-catalog.page';
 import { InventoryPage } from '../pages/inventory.page';
 import { LoginPage } from '../pages/login.page';
 import { ProductPage } from '../pages/product.page';
@@ -31,6 +32,7 @@ interface PageFixtures {
   checkoutInformationPage: CheckoutInformationPage;
   checkoutOverviewPage: CheckoutOverviewPage;
   checkoutCompletePage: CheckoutCompletePage;
+  dynamicCatalogPage: DynamicCatalogPage;
 }
 
 interface ElementFixtures {
@@ -73,6 +75,10 @@ export const test = base.extend<StateOptions & PageFixtures & ElementFixtures>({
 
   checkoutCompletePage: async ({ page }, use) => {
     await use(new CheckoutCompletePage(page));
+  },
+
+  dynamicCatalogPage: async ({ page }, use) => {
+    await use(new DynamicCatalogPage(page));
   },
 
   header: async ({ page }, use) => {
