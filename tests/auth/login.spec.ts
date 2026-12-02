@@ -10,7 +10,7 @@ test.describe('Login', () => {
   });
 
   test(
-    "verify successful login with valid credentials (the Products catalogue page is opened after login)",
+    'verify successful login with valid credentials (the Products catalogue page is opened after login)',
     { tag: '@smoke' },
     async ({ page, loginPage, inventoryPage, header }) => {
       await test.step("log in and verify the Products' catalogue is displayed", async () => {
