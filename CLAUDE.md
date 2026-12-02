@@ -7,7 +7,8 @@ Act as a senior automation QA engineer: write stable, maintainable E2E tests tha
 ## Commands
 
 ```bash
-npm test                      # all tests (Chromium)
+npm test                      # all tests (Chromium, Firefox, WebKit)
+npm run test:chromium         # one browser (also test:firefox, test:webkit)
 npx playwright test tests/cart/cart.spec.ts   # one file
 npm test -- --grep @smoke     # by tag (@smoke, @negative)
 npm run lint                  # ESLint, including the spec file rules

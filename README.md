@@ -2,6 +2,15 @@
 
 Playwright Test + TypeScript tests for <https://www.saucedemo.com/>.
 
+## Highlights
+
+- **State injection instead of UI setup:** fixtures write the session cookie and the cart in `localStorage` before the page opens, so tests start logged in with a filled cart and only the login specs go through the login form ([`helpers/storage-state.ts`](helpers/storage-state.ts)).
+- **Spec rules enforced by lint:** custom ESLint rules reject loops, timeouts, `console.log()` and `page.pause()` in spec files, so specs stay declarative ([`eslint.config.mjs`](eslint.config.mjs)).
+- **Cross-browser:** every test runs on Chromium, Firefox and WebKit.
+- **Bug reports:** issues found in the store are written up with steps to reproduce, expected results and screenshots ([`bugs/`](bugs/)).
+
+![Playwright HTML report: 51 tests passed across Chromium, Firefox and WebKit](docs/test-report.png)
+
 ## Setup
 
 Requires Node.js 20 or newer.
@@ -15,8 +24,10 @@ npx playwright install
 
 | Command                 | What it does                      |
 | ----------------------- | --------------------------------- |
-| `npm test`              | All tests (Chromium)              |
+| `npm test`              | All tests (all browsers)          |
 | `npm run test:chromium` | Chromium only                     |
+| `npm run test:firefox`  | Firefox only                      |
+| `npm run test:webkit`   | WebKit only                       |
 | `npm run test:headed`   | With a visible browser            |
 | `npm run test:ui`       | Playwright UI mode                |
 | `npm run test:debug`    | Step through with the Inspector   |
@@ -39,6 +50,7 @@ npm test -- --grep @negative  # negative tests
 bugs/                          Bug reports, one Markdown file per bug
   attachments/                 Screenshots linked from the reports
 config/                        Environment settings
+docs/                          Images used in this README
 fixtures/                      `test` and `expect` used by every spec
 helpers/                       Generic logic (browser state, expected values)
 pages/                         Page objects
@@ -81,6 +93,6 @@ To add a page: create a class in `pages/`, then register it as a fixture in `fix
 
 Bugs found in the store are reported in [`bugs/`](bugs/), one Markdown file per bug.
 
-## Additional bonus task - Manual to automation
+## Manual to automation
 
 Manual test case for the Dynamic Catalog spinner (switching the view from Lazy Load to Spinner) and its automated test: [`tests/manual-to-automation-tests/manual-to-automation.spec.ts`](tests/manual-to-automation-tests/manual-to-automation.spec.ts).
