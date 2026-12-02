@@ -9,6 +9,8 @@ Playwright Test + TypeScript tests for <https://www.saucedemo.com/>.
 - **Cross-browser:** every test runs on Chromium, Firefox and WebKit.
 - **Bug reports:** issues found in the store are written up with steps to reproduce, expected results and screenshots ([`bugs/`](bugs/)).
 
+## Playwright HTML test report
+
 ![Playwright HTML report: 51 tests passed across Chromium, Firefox and WebKit](docs/test-report.png)
 
 ## Setup
