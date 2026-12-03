@@ -1,5 +1,7 @@
 # Swag Labs Online Store: E2E Tests
 
+[![Playwright Tests](https://github.com/khristoev13/swag-labs-online-store/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/khristoev13/swag-labs-online-store/actions/workflows/playwright.yml)
+
 Playwright Test + TypeScript tests for <https://www.saucedemo.com/>.
 
 ## Highlights
